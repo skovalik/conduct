@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# conduct: SessionStart hook. PROJECT scope only.
+#
+# Emits a one-line reminder IFF conduct is installed-but-UNINITIALIZED in THIS
+# project and no install is currently in progress. Silent in every other case
+# (no conduct here, already initialized, install mid-flight, or another project).
+# Fail-open: any error exits 0 and injects nothing, never blocking session start.
+# Single-branch: targets Claude Code (hookSpecificOutput JSON).
+
+set -uo pipefail
+
+# Fail-open even before the error log exists.
+trap 'exit 0' ERR
+
+# --- resolve the PROJECT scope (set-u guarded) ---
+PROJECT_DIR="${CLAUDE_PROJECT_DIR:-}"
+
+# If the env var is absent, read the SessionStart JSON on stdin and pull "cwd"
+# (pure bash + sed, no jq). P4 confirms the field name against a live hook.
+if [ -z "$PROJECT_DIR" ]; then
+  STDIN_JSON="$(cat 2>/dev/null || true)"
+  PROJECT_DIR="$(printf '%s' "$STDIN_JSON" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)"
+fi
+
+# Scope unresolvable -> silent, no log (nowhere to write one).
+[ -n "$PROJECT_DIR" ] || exit 0
+[ -d "$PROJECT_DIR" ] || exit 0
+
+CLAUDE_MD="$PROJECT_DIR/CLAUDE.md"
+ERR_LOG="$PROJECT_DIR/memory/.conduct-hook-error.log"
+
+# Observability for in-bash failures only (the no-bash case never reaches here).
+log_err() {
+  { printf '%s\tsession-start\t%s\n' "$(date -u +%FT%TZ 2>/dev/null || echo unknown)" "$1" >> "$ERR_LOG"; } 2>/dev/null || true
+}
+# Now that a scope exists, log unexpected errors before failing open.
+trap 'log_err "unexpected error near line ${LINENO:-?}"; exit 0' ERR
+
+# No CLAUDE.md -> not a conduct project here -> silent.
+[ -f "$CLAUDE_MD" ] || exit 0
+
+# First KIT_STATUS marker (case-insensitive, tolerant whitespace).
+STATUS_LINE="$(grep -i -m1 'KIT_STATUS' "$CLAUDE_MD" 2>/dev/null || true)"
+[ -n "$STATUS_LINE" ] || exit 0   # no marker -> user's own file -> silent
+
+# Uppercase the whole line first so detection is genuinely case-insensitive
+# (grep -i found the line; this makes the value extraction case-insensitive too).
+STATUS="$(printf '%s' "$STATUS_LINE" | tr '[:lower:]' '[:upper:]' | sed -n 's/.*KIT_STATUS[[:space:]]*:[[:space:]]*\([A-Z_][A-Z_]*\).*/\1/p')"
+
+case "$STATUS" in
+  INITIALIZED)   exit 0 ;;   # live -> silent
+  UNINITIALIZED) : ;;        # candidate; check in-progress below
+  *)             exit 0 ;;   # absent/corrupt value -> silent (never nag on garbage)
+esac
+
+# Suppress the reminder while an install is actively in progress (recent journal).
+if find "$PROJECT_DIR/memory/sessions" -name '*-conduct-init.md' -mmin -10 2>/dev/null | grep -q .; then
+  exit 0
+fi
+
+# --- emit the reminder ---
+# MSG is a fixed, JSON-safe constant: no double-quote, backslash, or control
+# characters, so it is embedded directly with no runtime escaper. A pure-bash
+# ${var//pat/repl} escaper is deliberately avoided: bash 5.2's
+# patsub_replacement mangles backslashes in the replacement string (verified),
+# and a constant needs no escaping. If this message ever becomes dynamic or
+# gains special characters, add a jq-verified escaper and test the round-trip.
+MSG="conduct is installed but not initialized in this project. Run /conduct to finish setup."
+printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$MSG"
+exit 0
