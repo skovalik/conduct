@@ -1,0 +1,11 @@
+# conduct: force LF in the repo and working tree on every platform.
+# The hook launcher (hooks/run-hook.cmd) and the extensionless hook script
+# (hooks/session-start, added in a later phase) are executed by bash, which
+# fails on CRLF line endings. Forcing LF keeps the plugin correct on a Windows
+# clone where core.autocrlf would otherwise rewrite them to CRLF.
+* text=auto eol=lf
+
+# Hook scripts must be LF even though one carries a .cmd extension (it is a
+# polyglot that bash also runs).
+hooks/run-hook.cmd   text eol=lf
+hooks/session-start  text eol=lf

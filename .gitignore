@@ -1,0 +1,29 @@
+# conduct repo .gitignore
+# Runtime artifacts conduct writes at an install DESTINATION. Ignored here in case
+# this repo is ever used as a test/dogfood scope, so they are never committed.
+
+# Installed rule files (only appear when this repo is used as a destination scope;
+# the canonical source lives under templates/, which stays tracked).
+/CLAUDE.md
+/memory/
+
+# Per-install runtime state.
+.conduct-lock.json
+.conduct-review-CLAUDE.md
+.conduct-hook-error.log
+.conduct-inflight.d/
+
+# Init journals (match anywhere).
+*-conduct-init.md
+
+# Timestamped backups (created outside the repo by default; ignored defensively).
+conduct-backup-*/
+*.conduct-bak/
+
+# Throwaway dogfood/test scopes.
+/test-scope/
+/.test-scope/
+
+# OS cruft.
+.DS_Store
+Thumbs.db
