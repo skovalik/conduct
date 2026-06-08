@@ -1,0 +1,15 @@
+{
+  "name": "conduct",
+  "owner": {
+    "name": "Stefan Kovalik",
+    "email": "stefan@aurochs.agency"
+  },
+  "plugins": [
+    {
+      "name": "conduct",
+      "source": ".",
+      "description": "Operating rules for Claude. Install, update, or uninstall a personalized, provenance-checked CLAUDE.md and memory ruleset.",
+      "version": "0.1.0"
+    }
+  ]
+}
