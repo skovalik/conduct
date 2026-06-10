@@ -59,7 +59,7 @@ The install researches with the brakes on, so it cannot fabricate a fact about t
 This is intent backed by enforcement: the Phase-5 gate below greps the installed files for unconfirmed proper nouns and secret-shaped values and refuses to complete if it finds any.
 
 ### The Phase-5 gate
-The install will not mark itself complete until seven checks pass: banner removed, zero leftover tokens, no plugin-path or legacy markers left behind, every proper noun traced to a confirmed fact, zero secret-shaped values, all links resolve, and the destination ignores its own runtime artifacts. On any failure the marker stays `UNINITIALIZED` and the journal records which check failed.
+The install will not mark itself complete until seven checks pass: banner removed, zero leftover tokens, no plugin-path or legacy markers left behind, no unconfirmed proper noun or secret-shaped value, all links resolve, no rule referencing a tool the user lacks, and the destination ignores its own runtime artifacts. On any failure the marker stays `UNINITIALIZED` and the journal records which check failed.
 
 ### The SessionStart hook
 An opt-in, project-scope hook reminds the user to run `/conduct` when the plugin is installed but not yet initialized in the current project, and is silent in every other state. It is fail-open (any error exits 0 and injects nothing, never blocking a session) and self-silencing (it speaks only in the one state where a reminder helps). Global installs are not hook-served, because a hook cannot resolve a global scope at session start; the README and a one-time banner cover that case.

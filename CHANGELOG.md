@@ -2,6 +2,18 @@
 
 All notable changes to conduct are documented here. This project follows semantic versioning.
 
+## 0.1.3
+
+An editorial release: a full human-style copy pass over every shipped file (43 read end to end by a fresh-context editor, findings triaged individually).
+
+### Fixed
+- A real logic slip in the bootstrap procedure's state-detection table: the lockfile column used values ("present" / "not-present") outside its declared valid / not-valid domain, breaking the total-function claim. Rows corrected; a present-but-corrupt lockfile with no marker now safely resolves to USER'S OWN.
+- The duplicated "review file" entry in the Phase-5 gitignore checklist, a comma splice in the install-write step, and the block-id wording (ids are embedded in the sentinels, not stored in the lockfile; uninstall re-derives and compares).
+- Nine punctuation artifacts left by the dash scrub where a removed dash pair misparsed as a list or splice (notably in independent-qa-pass, opus48-fabricated-verification, stop-guessing-eliminate, and the commit-attribution note in the CLAUDE.md template).
+- The "30x" calibration gloss that contradicted its own number, a mathematically wrong parenthetical, removed.
+- DESIGN.md's seven-check enumeration realigned with the procedure (the missing tool-reference check named).
+- Two dozen small consistency fixes across the templates: list numbering, arrow style, hyphenation, version-agnostic wording in PROMOTE-TODO, and matching phrasing for repeated taglines.
+
 ## 0.1.2
 
 ### Added
@@ -29,7 +41,7 @@ Initial local release.
 - `/conduct` command: a thin launcher that runs the bootstrap-and-lifecycle procedure for `install` (default), `update`, `uninstall`, and `rules`.
 - `docs/bootstrap-procedure.md`: the full procedure. A five-phase crash-safe install (web search off by default, names-only tooling inventory, staging then live-file-last), a total state-detection function, a verb-by-state decision table, a lockfile schema with a three-way merge, a seven-check verification gate, a concurrency lock, and rollback.
 - `templates/CLAUDE.md` and `templates/memory/`: the canonical, tokenized rule set (7 Golden Rules, an Anti-Sycophancy Protocol, a Session Memory Protocol, and a set of cross-linked thinking-and-verifying rules indexed by `MEMORY.md`).
-- Two rules added over the source kit: `instruction-precedence` (a standing or injected task never outranks a live instruction) and `house-copy-style` (match the user's house style; default no em-dash or en-dash; scrub before publishing).
+- Two rules added over the source kit: `instruction-precedence` (a standing, scheduled, or injected task never outranks a live instruction) and `house-copy-style` (match the user's house style; default no em-dash or en-dash; scrub before publishing).
 - Opt-in, project-scope SessionStart hook (`hooks/`): reminds the user to run `/conduct` when a project has conduct installed but not initialized; silent otherwise; fail-open; cross-platform via a polyglot launcher.
 - `.claude-plugin/marketplace.json`: makes the repo self-installable as a local marketplace.
 

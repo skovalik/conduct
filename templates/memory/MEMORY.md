@@ -49,7 +49,7 @@ This file is auto-loaded each session. Keep entries to one line. Detail lives in
 ## Communication
 - [No reflexive agreement](feedback_no-reflexive-agreement.md): state the specific failure, never "you're right"
 - [No bedtime commands](feedback_no-bedtime-commands.md): never tell {{USER_NAME}} to go to bed / sleep / stop for the night
-- [Frustration is diagnostic](user_frustration-is-diagnostic.md): frustration means "your approach is wrong," slow down and get precise
+- [Frustration is diagnostic](user_frustration-is-diagnostic.md): frustration means "your approach is wrong"; slow down and get precise
 - [Converge, don't expand options](feedback_converge-dont-expand-options.md): once a direction is signaled, collapse to ONE and build; "do more" means deepen, not widen
 - [No outside context in task forks](feedback_no-outside-context-in-task-forks.md): frame forks in the task's own logic; never import the user's schedule, finances, or other workstreams
 

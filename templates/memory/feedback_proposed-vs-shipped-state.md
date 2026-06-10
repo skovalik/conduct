@@ -1,6 +1,6 @@
 ---
 name: proposed-vs-shipped-state
-description: When claiming a fix or describing a defect, name the state precisely; shipped-on-production, proposed-in-a-draft, or theoretical risk. Verify shipped state by reading the deployed artifact.
+description: When claiming a fix or describing a defect, name the state precisely. Shipped-on-production, proposed-in-a-draft, or theoretical risk. Verify shipped state by reading the deployed artifact.
 metadata:
   type: feedback
 ---

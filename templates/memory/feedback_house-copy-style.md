@@ -11,7 +11,7 @@ For any text you author for {{USER_NAME}} to publish or ship (site copy, READMEs
 
 **How to apply:**
 1. Before publishing or deploying authored prose, run it through {{USER_NAME}}'s scrub or lint tool if they have one.
-2. Absent a confirmed style: no em-dash, no en-dash. Use periods, commas, colons, or parentheses for the breaks an em-dash would otherwise make.
+2. Absent a confirmed style: no em-dash, no en-dash. Use periods, commas, colons, semicolons, or parentheses for the breaks an em-dash would otherwise make.
 3. A scrub that rewrites punctuation must skip code fences and HTML comments, so it never corrupts code or structural markers.
 4. When {{USER_NAME}} states a house style, record it; that overrides this default.
 5. This applies to text authored for publication, not to code, logs, or internal notes.

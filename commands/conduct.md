@@ -1,6 +1,6 @@
 ---
 name: conduct
-description: Operating rules for Claude. Install, update, or uninstall a personalized CLAUDE.md and memory ruleset, or re-assert the rules into this session.
+description: Operating rules for Claude. Install, update, or uninstall a personalized CLAUDE.md and memory rule set, or re-assert the rules into this session.
 argument-hint: "[install | update | uninstall | rules]"
 ---
 

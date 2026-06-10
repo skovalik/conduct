@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-Hour estimates in plans and effort tables are HUMAN-ENGINEER hours. Claude-execution wall-clock time for the same work is roughly 30x less (about two orders of magnitude). Never quote a plan's hour estimates as if they describe Claude's output rate.
+Hour estimates in plans and effort tables are HUMAN-ENGINEER hours. Claude-execution wall-clock time for the same work is roughly 30x less. Never quote a plan's hour estimates as if they describe Claude's output rate.
 
 **Why:** The calibration was measured, twice. A batch estimated at "5 to 6 hours Claude clock" completed in under 13 minutes end to end. An earlier correction had already moved the multiplier from 1x to 10x; the observed rate across autonomous batches settled near 30x. Quoting human-hours as Claude-hours distorts every scoping decision downstream, and "defer it, there is no time" decisions made on the inflated number are usually wrong.
 

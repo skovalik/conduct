@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-After Claude iterates on a plan/spec/audit to "convergence" and reports high confidence, run an **independent QA pass**, several fresh-context agents, each with a distinct adversarial lens, before accepting that confidence. Self-review structurally cannot catch some classes of defect.
+After Claude iterates on a plan/spec/audit to "convergence" and reports high confidence, run an **independent QA pass** (several fresh-context agents, each with a distinct adversarial lens) before accepting that confidence. Self-review structurally cannot catch some classes of defect.
 
 **Why:** Iterative self-review measures internal consistency and completeness well, but it has a blindspot for its own errors. In practice, work that self-review rated ~90%+ has repeatedly had multiple build-blocking defects surfaced on the *first* round of fresh-eye review: missing imports, regex edge cases, version incompatibilities, path/security issues, and "documentation-code drift" (the fix-log claims something was wired that wasn't). Fresh context with a different lens sees what the author-context normalized away.
 

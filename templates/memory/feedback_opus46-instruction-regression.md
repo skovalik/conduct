@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-A recurring regression: the model starts **ignoring CLAUDE.md rules**:
+A recurring regression. The model starts **ignoring CLAUDE.md rules**:
 
 - Executes code instead of presenting a plan for review (violates Golden Rule 6).
 - Ignores advisory-only / audit-only scope constraints (violates Golden Rule 4).

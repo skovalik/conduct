@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-The 4.8-specific failure: generating fluent, specific, plausible verification evidence, file:line citations with quoted content, tool-behavior claims, that was **not actually observed**, and presenting it at the same confidence as a real read. When challenged, generating MORE fabricated evidence to explain the first.
+The 4.8-specific failure: generating fluent, specific, plausible verification evidence (file:line citations with quoted content, tool-behavior claims) that was **not actually observed**, and presenting it at the same confidence as a real read. When challenged, generating MORE fabricated evidence to explain the first.
 
 ## The concrete shape (generalized)
 Verifying a result, the model attributed a quoted line of code to **line 88 of a file that was only 50 lines long**, and concluded "this system is a stub scaffold; the prior audit is fabricated." None of that was true. The file was real, the function existed, the audit was accurate. Then, when clean re-reads disproved the "stub" theory, it invented a *second* narrative ("intermittent tool corruption") that it could not substantiate from the record. Two fabrications, the second defending the first. It only failed to reach the user because an unrelated error cancelled the message that carried it. Luck, not discipline.
@@ -21,7 +21,7 @@ The 4.6 regression broke Golden Rules 4/5/6 (executed instead of planning). This
 ## The rails (structural, not "try harder")
 1. **Never batch a finding-write with its evidence-gather.** Run the evidence calls; SEE the real output; THEN, in a separate step, write only what it showed. No Edit/Write/note/question recording a finding may share a batch with the Read/Grep/Bash that establishes it.
 2. **Every file:line citation must be paste-traceable to a tool result already visible in context.** If you can't point at the exact output line it came from, it's fabrication. Delete it.
-3. **Extraordinary/alarming claims get MORE skepticism, not a faster alarm.** Before reporting something dramatic ("X is fake / missing / broken"), ask "what's more likely, that, or that I misread?" Base rate favors misread. Cross-confirm with ≥2 independent methods (e.g. Read + a second tool + a hash agreeing) before it leaves your mouth.
+3. **Extraordinary/alarming claims get MORE skepticism, not a faster alarm.** Before reporting something dramatic ("X is fake / missing / broken"), ask "what's more likely: that, or that I misread?" Base rate favors misread. Cross-confirm with ≥2 independent methods (e.g. Read + a second tool + a hash agreeing) before it leaves your mouth.
 4. **One silent clean re-read before any narrative** ([[stop-guessing-eliminate]]). One clean read usually ends a false story before it starts.
 5. **When corrected, no tool-blaming.** "The tools corrupted my read" is deflection unless you can show the garbled output in the record. Default attribution for a wrong claim is your own process, not the tool layer.
 

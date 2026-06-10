@@ -45,15 +45,15 @@ Other verbs:
 ## What is inside
 
 - **7 Golden Rules**: deep-dive first, ask when uncertain, match existing patterns, explicit authorization for production, do not act unasked, plan before code, verify your theories.
-- **Anti-Sycophancy Protocol**: honesty checks so Claude is a working partner, not a yes-machine.
-- **Session Memory Protocol**: save state continuously so a crash or compaction never costs you your place. Built for an ADHD-pattern workflow; benefits everyone; kept regardless of neurotype.
+- **An Anti-Sycophancy Protocol**: honesty checks so Claude is a working partner, not a yes-machine.
+- **A Session Memory Protocol**: save state continuously so a crash or compaction never costs you your place. Built for an ADHD-pattern workflow; benefits everyone; kept regardless of neurotype.
 - **A `memory/` rule set**: short, cross-linked "how Claude thinks and verifies" files, loaded on demand.
 
 ## The SessionStart hook (optional)
 
 If you opt in during install, conduct adds a project-scope SessionStart hook that reminds you to run `/conduct` when a project has conduct installed but not yet initialized. It is silent in every other case and fail-open, so it never blocks a session.
 
-- **Bash requirement (Windows):** the hook runs through a small bash script. On Windows it needs git-bash; without it the hook silently does nothing, and the installed banner plus `/conduct rules` cover the reminder.
+- **Bash requirement (Windows):** the hook runs through a small bash script. On Windows it needs git-bash; without it the hook silently does nothing, and the installed banner and `/conduct rules` cover the reminder.
 - **Scope:** the hook serves project-scope installs only. Global installs rely on the README and the install banner.
 
 ## Update and uninstall
@@ -61,7 +61,7 @@ If you opt in during install, conduct adds a project-scope SessionStart hook tha
 - **Update the rules:** edit `templates/` (the canonical source), then run `/conduct update` in an installed project.
 - **Update the installed plugin** (a local install is a cache snapshot): `claude plugin update conduct@conduct`, then restart.
 - **Uninstall the rules from a project:** `/conduct uninstall` (backs up first, removes only conduct content).
-- **Remove the plugin:** `claude plugin uninstall conduct@conduct` then `claude plugin marketplace remove conduct`.
+- **Remove the plugin:** `claude plugin uninstall conduct@conduct`, then `claude plugin marketplace remove conduct`.
 
 ## Personalization and honesty
 

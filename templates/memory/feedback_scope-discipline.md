@@ -1,6 +1,6 @@
 ---
 name: scope-discipline
-description: Re-read the exact requested scope before any destructive or broad edit. "Change the footer" means only the footer; "fix 1,3,4" means exactly 1,3,4.
+description: Re-read the exact requested scope before any destructive or broad edit. "Change the footer" means only the footer; "fix 1, 3, 4" means exactly 1, 3, 4.
 metadata:
   type: feedback
 ---

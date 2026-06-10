@@ -33,7 +33,7 @@ When conduct merges its rules into a `CLAUDE.md` the user already owns (the USER
 ... conduct rule content ...
 <!-- conduct:block:end -->
 ```
-The `id` is a hash of the block's canonical content, recorded in the lockfile, used by uninstall to detect user edits inside a block.
+The `id` is a hash of the block's canonical content, embedded in the sentinel itself; uninstall re-derives the hash of the current block content and compares it to the sentinel's recorded id to detect user edits inside a block.
 
 ### The lockfile
 `<scope>/memory/.conduct-lock.json`. It is the merge baseline and the record of what was installed. Schema:
@@ -87,8 +87,8 @@ Map (every combination resolves to exactly one state; totality is required):
 | yes | UNINITIALIZED | (any) | (any) | **PRIOR INCOMPLETE** (resume) |
 | yes | corrupt | (any) | (any) | **DEGRADED** (warn + confirm-rebuild) |
 | yes | absent | (any) | present | **USER'S OWN, kit-merged** |
-| yes | absent | present | none | **CRASHED CLEAN INSTALL** (safe redo) |
-| yes | absent | not-present | none | **USER'S OWN, never kit-touched** |
+| yes | absent | valid | none | **CRASHED CLEAN INSTALL** (safe redo) |
+| yes | absent | not-valid | none | **USER'S OWN, never kit-touched** |
 
 ---
 
@@ -104,7 +104,7 @@ Map (every combination resolves to exactly one state; totality is required):
 | **CRASHED CLEAN INSTALL** | safe redo (the lockfile exists but no marker; re-run install) | finish the install first | remove the lockfile and any partial content; back up first |
 
 Recovery detail:
-- **DEGRADED** never silently adopts the live file as the merge base. It shows the diff and asks. It also checks for missing referenced rule files and offers to re-install the `memory/` tree.
+- **DEGRADED** never silently adopts the live file as the merge base. It shows the diff and asks. It also checks for missing referenced rule files and offers to reinstall the `memory/` tree.
 - **CRASHED CLEAN INSTALL** means a clean install wrote the lockfile but crashed before the `KIT_STATUS` flip. Re-running install is safe.
 
 ---
@@ -115,7 +115,7 @@ Recovery detail:
 Before any mutation, create a lock DIRECTORY `<scope>/memory/.conduct-inflight.d` with `mkdir` (atomic). Inside it write a sentinel file holding the PID and a timestamp.
 - If `mkdir` fails because the directory EXISTS: another run holds the lock. FAIL-CLOSED: refuse and offer `--force`.
 - If `mkdir` fails for any other reason: fail-open and warn (do not block work on an unexpected error).
-- Reap a stale lock on the next run using the inside sentinel's timestamp. `--force` re-checks the journal's last `PHASE` mtime and refuses if a phase advanced within the last few minutes (a live run).
+- Reap a stale lock on the next run using the sentinel's timestamp. `--force` re-checks the journal's last `PHASE` mtime and refuses if a phase advanced within the last few minutes (a live run).
 - The lock directory is NEVER removed by a glob; remove it explicitly when the verb completes or aborts cleanly.
 
 ### Rollback (backup before mutate)
@@ -141,7 +141,7 @@ Before changing any file outside the plugin, write a verified-complete backup to
 - Summarize what you found. Ask the user to confirm the workspace root and whether they want the rules at project scope, global scope, or both.
 - Tell them the path implied by the state: USER'S OWN gets a diff-merge (never an overwrite); PRIOR INCOMPLETE / CRASHED resumes; DEGRADED gets a confirm-rebuild.
 - Optionally offer the project-scope SessionStart hook. Install it only on an explicit yes, and only for a project scope.
-- Do NOT copy anything to its destination yet. All personalization happens in a staging copy (Phase 2 to 4); the destination write is the LAST step of Phase 4.
+- Do NOT copy anything to its destination yet. All personalization happens in a staging copy (Phases 2 to 4); the destination write is the LAST step of Phase 4.
 
 ### Phase 2 - research the user, then confirm (web search OFF by default)
 Provenance discipline applies: everything is `[unverified]` until the user confirms it.
@@ -169,14 +169,14 @@ Inventory the user's Claude setup. This phase only READS and DOCUMENTS.
 
 ### Phase 4 - personalize in staging, then install
 Edit the files in the STAGING copy (not the destination yet):
-- Replace every `{{...}}` field with the user's confirmed values. The fillable fields are: `{{USER_NAME}}`, `{{ROLE_BACKGROUND}}`, `{{USER_FOCUS}}`, `{{NEUROTYPE}}`, `{{OS}}`, `{{SHELL}}`, `{{WORKSPACE_ROOT}}`, `{{MEMORY_PATH}}`, `{{TASK_TRACKER}}`, `{{REFERENCE_FILES}}`, `{{COMMIT_ATTRIBUTION}}`, `{{SCREENSHOT_PATH}}`, `{{DETECTED_TOOLING}}`. (`{{CONTINUE_HERE}}` is SEEDED, not filled, see below.)
+- Replace every `{{...}}` field with the user's confirmed values. The fillable fields are: `{{USER_NAME}}`, `{{ROLE_BACKGROUND}}`, `{{USER_FOCUS}}`, `{{NEUROTYPE}}`, `{{OS}}`, `{{SHELL}}`, `{{WORKSPACE_ROOT}}`, `{{MEMORY_PATH}}`, `{{TASK_TRACKER}}`, `{{REFERENCE_FILES}}`, `{{COMMIT_ATTRIBUTION}}`, `{{SCREENSHOT_PATH}}`, `{{DETECTED_TOOLING}}`. (`{{CONTINUE_HERE}}` is SEEDED, not filled; see below.)
 - Optional fields with no value (e.g. `{{REFERENCE_FILES}}`, or the whole `/screenshot` block if declined): remove that line or section entirely. Do not leave a bare token.
 - Wire the Session Memory Protocol to the real `{{MEMORY_PATH}}` and task tracker, and the `/screenshot` step to the user's OS clipboard method (or remove it).
 - Write the detected inventory and any tool-specific conventions into the Plugins / MCP / tools section.
 - Seed `memory/MEMORY.md`'s `{{CONTINUE_HERE}}` with the initialized state and the confirmed date.
 - Keep the authorship credit comments intact (attribution, not placeholders).
 - Build the lockfile in staging: record `token_map`, the `base_template_form` (the staged installed bytes reversed to `{{token}}` form with the banner removed) and `sha256` per file, `template_version`, `scope`, the confirmed `written_at`, and finally `self_fingerprint`. `token_map` holds ONLY fields that received a substituted value: a declined optional field whose section was removed (e.g. `REFERENCE_FILES`, `SCREENSHOT_PATH`) is ABSENT from `token_map`, not stored as empty. Compute every `sha256` / `base_template_form` over the canonical form (tool-managed lines excluded, per "Tool-managed lines" above) so the Phase-5 `KIT_STATUS` flip never invalidates them.
-- **Now install** (the last write): create `memory/sessions/` at the destination and move the journal there; write `memory/` and the lockfile; for `CLAUDE.md`, USER'S OWN gets a diff-merge (see below), every other write state writes the file. Write the lockfile, then leave `KIT_STATUS: UNINITIALIZED` for now; it flips only after Phase 5 passes.
+- **Now install** (the last write): create `memory/sessions/` at the destination and move the journal there; write `memory/` and the lockfile; for `CLAUDE.md`, USER'S OWN gets a diff-merge (see below); every other write state writes the file. Leave `KIT_STATUS: UNINITIALIZED` for now; it flips only after Phase 5 passes.
 
 ### Phase 5 - verify (the gate), then stamp
 Run these checks in order. On ANY failure: do NOT flip `KIT_STATUS`; record the failing check in the journal; the install stays UNINITIALIZED.
@@ -184,8 +184,8 @@ Run these checks in order. On ANY failure: do NOT flip `KIT_STATUS`; record the 
 2. Placeholder check on INSTALLED files only: zero `{{` (except a TODO the user explicitly accepted; `{{CONTINUE_HERE}}` is seeded, not a leftover). The README, this procedure, and the init journal (it narrates the personalization and is gitignored) keep illustrative tokens and are out of scope.
 3. No literal `${CLAUDE_PLUGIN_ROOT}` and no residual `BOOTSTRAP_STATUS` in any installed or shipped file (verify the excision, do not assume it).
 4. (a) Unconfirmed-proper-noun check: every person, company, domain, or codename in the installed files traces to a fact the user confirmed or to the authorship credit. (b) Secret-shaped-value check: grep the installed files for token patterns (`sk-`, `ghp_`, `Bearer `, `api_key=`, `AKIA`, long high-entropy strings). There must be zero. The names-only rule must hold at runtime, not just in prose.
-5. (a) `MEMORY.md` filename links resolve AND it lists every shipped rule file. (b) every `[[slug]]` cross-link resolves to some rule file's frontmatter `name:`.
-6. No rule references a tool the user lacks. The destination-scope `.gitignore` (or `.git/info/exclude`) ignores every conduct runtime artifact (lockfile, review file, hook-error log, `.conduct-inflight.d/`, `*-conduct-init.md`, and the review file) AND none of them are already tracked (`git check-ignore` plus `git ls-files`). Offer `git rm --cached` if a prior run committed one.
+5. (a) `MEMORY.md` filename links resolve AND it lists every shipped rule file. (b) Every `[[slug]]` cross-link resolves to some rule file's frontmatter `name:`.
+6. No rule references a tool the user lacks. The destination-scope `.gitignore` (or `.git/info/exclude`) ignores every conduct runtime artifact (lockfile, review file, hook-error log, `.conduct-inflight.d/`, `*-conduct-init.md`) AND none of them are already tracked (`git check-ignore` plus `git ls-files`). Offer `git rm --cached` if a prior run committed one.
 7. Only if every check passed: write the lockfile if not already current, then flip `KIT_STATUS: INITIALIZED` last. Close the journal. Release the lock. Report what was installed, where, what changed, and what the user should personally verify (especially the Phase 2 facts).
 
 ---
@@ -212,7 +212,7 @@ Runs against an INITIALIZED (or confirm-rebuilt DEGRADED) install. Acquire the l
 Confirm first. Acquire the lock. Back up the live `CLAUDE.md` and `memory/` to a timestamped, uniquely-suffixed folder OUTSIDE the repo, and print the restore command.
 
 - Remove ONLY conduct content: for a kit-owned file use the file-level `KIT_STATUS`; for a merged USER'S OWN file remove only the `conduct:block` regions.
-- Before removing a fenced block, hash-check it against the lockfile's recorded block id. On divergence (the user edited inside the block) refuse and print manual steps.
+- Before removing a fenced block, re-derive the hash of its current content and compare it to the sentinel's recorded id. On divergence (the user edited inside the block), refuse and print manual steps.
 - Validate sentinel balance (every start has an end). On imbalance, refuse and print manual steps.
 - Never delete `memory/sessions/`.
 - Remove the lockfile AFTER the `KIT_STATUS` / blocks are gone.

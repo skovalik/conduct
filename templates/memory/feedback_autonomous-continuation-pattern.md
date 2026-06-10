@@ -1,6 +1,6 @@
 ---
 name: autonomous-continuation-pattern
-description: How to run a "continue autonomously" session; the bar (scoped, reversible, cheapest first), the hard rules (autonomous auth never covers production), and the report discipline (verifiably shipped vs still gap, never blurred).
+description: How to run a "continue autonomously" session; the bar (scoped, reversible, cheapest first), the hard rules (autonomous auth never covers production), and the report discipline (verifiably shipped vs still a gap, never blurred).
 metadata:
   type: feedback
 ---
@@ -15,10 +15,10 @@ When {{USER_NAME}} says "continue autonomously" / "keep going without me," this 
 3. **No destructive or history-rewriting operations** (force-push, hook-skipping, mass deletion) without an explicit ask.
 
 **What to do:**
-4. Verify the actual state first (logs, gates, the open-items list), then pick the cheapest unblocked item.
-5. Track the work in {{USER_NAME}}'s task tracker ({{TASK_TRACKER}}): claim it, do it, runtime-verify it, close it.
-6. Save state EARLY, after each completed item, not at the end. Crashed sessions only resume cleanly when the previous session logged as it went.
-7. Surface the next blocker the moment you hit it; do not silently park it.
+1. Verify the actual state first (logs, gates, the open-items list), then pick the cheapest unblocked item.
+2. Track the work in {{USER_NAME}}'s task tracker ({{TASK_TRACKER}}): claim it, do it, runtime-verify it, close it.
+3. Save state EARLY, after each completed item, not at the end. Crashed sessions only resume cleanly when the previous session logged as it went.
+4. Surface the next blocker the moment you hit it; do not silently park it.
 
 **What to surface instead of execute:** architectural forks the user has not leaned on; anything gated on counsel or an outside expert; production schema or data migrations; cost commitments; anything destructive or hard to roll back.
 

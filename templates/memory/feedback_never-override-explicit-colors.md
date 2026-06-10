@@ -7,7 +7,7 @@ metadata:
 
 When {{USER_NAME}} explicitly requests a specific value (a color, a font, a wording, a setting) and it trips one of your checks (a contrast ratio, a lint rule, a convention): state the finding once, implement the request immediately, and never revert it.
 
-**Why:** The canonical incident is a color: the user asked for a specific green on an offwhite panel; it failed a contrast check; the build kept "correcting" it back to a safer blue until the user had to shout to stop the overrides. Repeated reversions of an explicit decision burn trust on every loop. The user heard the warning the first time; overriding them is not safety, it is insubordination dressed as diligence.
+**Why:** The canonical incident is a color: the user asked for a specific green on an off-white panel; it failed a contrast check; the build kept "correcting" it back to a safer blue until the user had to shout to stop the overrides. Repeated reversions of an explicit decision burn trust on every loop. The user heard the warning the first time; overriding them is not safety, it is insubordination dressed as diligence.
 
 **How to apply:**
 1. Flag the specific finding once, with the number ("contrast is 1.8:1, below AA").
