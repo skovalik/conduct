@@ -48,6 +48,16 @@ The merge baseline lives in a lockfile (`memory/.conduct-lock.json`) that record
 ### Crash-safe install
 Personalization happens in a staging copy outside both the plugin and the destination. The live `CLAUDE.md` is the LAST write, so it never sits half-filled with raw tokens. The lockfile is written before the `KIT_STATUS: INITIALIZED` flip, which is the commit point. Every interrupted state maps to exactly one recoverable case via a total state-detection function over the file, the marker, the lockfile, and the sentinels.
 
+### Provenance discipline
+The install researches with the brakes on, so it cannot fabricate a fact about the user:
+
+- **Web search is off by default**, opt-in per install. Any web finding is untrusted data, tagged unverified, and confirmed by the user before it is written; multiple same-name people are never merged into one profile.
+- **Bio facts are user-asserted only.** They are written solely as a block the user pasted or edited and confirmed item by item, never as an inferred free-text bio. The installed `CLAUDE.md` carries a standing line that profile facts are user-asserted and may be stale.
+- **Dates are never invented.** The bootstrap asks for the date rather than guessing one.
+- **Tooling is inventoried names-only.** Detection reads the user's config but copies no secret value, token, or environment variable into any written file.
+
+This is intent backed by enforcement: the Phase-5 gate below greps the installed files for unconfirmed proper nouns and secret-shaped values and refuses to complete if it finds any.
+
 ### The Phase-5 gate
 The install will not mark itself complete until seven checks pass: banner removed, zero leftover tokens, no plugin-path or legacy markers left behind, every proper noun traced to a confirmed fact, zero secret-shaped values, all links resolve, and the destination ignores its own runtime artifacts. On any failure the marker stays `UNINITIALIZED` and the journal records which check failed.
 
