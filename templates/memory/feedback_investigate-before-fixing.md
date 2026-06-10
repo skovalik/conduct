@@ -7,7 +7,7 @@ metadata:
 
 When a bug doesn't have an immediately obvious cause, find the actual code path before writing any fix. For non-trivial bugs, dispatch parallel exploration agents to map the mechanism first.
 
-**Why:** Surface-level fixes for non-obvious bugs create a guess → fail → guess loop that can burn hours and trust. A representative case: ~2 hours circling three bugs with CSS tweaks and timing hacks, none of which worked — then a few parallel exploration agents found all three root causes in about five minutes, and the fixes took five more. Research cost (minutes) is far smaller than iteration cost (hours of wrong fixes).
+**Why:** Surface-level fixes for non-obvious bugs create a guess → fail → guess loop that can burn hours and trust. A representative case: ~2 hours circling three bugs with CSS tweaks and timing hacks, none of which worked. Then a few parallel exploration agents found all three root causes in about five minutes, and the fixes took five more. Research cost (minutes) is far smaller than iteration cost (hours of wrong fixes).
 
 **How to apply:**
 1. For any bug without an obvious cause, dispatch exploration to find the real code paths involved.

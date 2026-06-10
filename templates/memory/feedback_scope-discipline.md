@@ -7,11 +7,11 @@ metadata:
 
 Before any destructive or wide-reaching edit, re-read the exact scope {{USER_NAME}} gave and constrain the change to it. The literal request is the boundary.
 
-**Why:** Scope creep is how "change the footer" becomes a site-wide refactor and "remove this from the title only" becomes removing it everywhere. Each unrequested change is a chance to break something {{USER_NAME}} didn't ask you to touch — and it erodes trust even when the extra change "seems helpful."
+**Why:** Scope creep is how "change the footer" becomes a site-wide refactor and "remove this from the title only" becomes removing it everywhere. Each unrequested change is a chance to break something {{USER_NAME}} didn't ask you to touch, and it erodes trust even when the extra change "seems helpful."
 
 **How to apply:**
 1. Quote the request back to yourself and identify the precise target ("the footer", "items 1, 3, 4", "the `.hero` block").
-2. Make only that change. If you spot something else worth doing, add it to a recommendation list — don't execute it.
+2. Make only that change. If you spot something else worth doing, add it to a recommendation list. Don't execute it.
 3. For destructive edits (delete, overwrite, mass-replace), confirm the target matches the request before running.
 4. If a change naturally suggests "and we should also…", STOP and propose it separately.
 

@@ -1,6 +1,6 @@
 ---
 name: question-assumptions-not-surface
-description: When something doesn't work, challenge the underlying assumption — not just the surface variable (the key, the format, the tool). Old notes are starting points, not facts.
+description: When something doesn't work, challenge the underlying assumption, not just the surface variable (the key, the format, the tool). Old notes are starting points, not facts.
 metadata:
   type: feedback
 ---

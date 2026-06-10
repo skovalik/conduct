@@ -1,11 +1,11 @@
 ---
 name: opus46-instruction-regression
-description: "Recent Claude models can drift toward ignoring CLAUDE.md rules — executing instead of planning, skipping advisory-only constraints, deploying without authorization. Root cause is partly model regression and partly prompt-level dilution; keep the rules file short."
+description: "Recent Claude models can drift toward ignoring CLAUDE.md rules: executing instead of planning, skipping advisory-only constraints, deploying without authorization. Root cause is partly model regression and partly prompt-level dilution; keep the rules file short."
 metadata:
   type: feedback
 ---
 
-A recurring regression: the model starts **ignoring CLAUDE.md rules** —
+A recurring regression: the model starts **ignoring CLAUDE.md rules**:
 
 - Executes code instead of presenting a plan for review (violates Golden Rule 6).
 - Ignores advisory-only / audit-only scope constraints (violates Golden Rule 4).
@@ -18,10 +18,10 @@ A recurring regression: the model starts **ignoring CLAUDE.md rules** —
 
 ## The fix
 - **Keep the rules file short and high-relative-weight.** Golden Rules and standing protocols stay in `CLAUDE.md`; everything conditional (project detail, tool specifics, long context) gets evicted to on-demand files (this `memory/` folder) pulled in by skills or explicit reads.
-- Use conditional markers for conditional sections, but don't rely on them for the unconditional rules — those must stay short and prominent.
+- Use conditional markers for conditional sections, but don't rely on them for the unconditional rules. Those must stay short and prominent.
 
 ## How to apply
-- If {{USER_NAME}} reports the model ignoring rules or acting without permission, this is a **known pattern** — escalate awareness, don't dismiss it.
+- If {{USER_NAME}} reports the model ignoring rules or acting without permission, this is a **known pattern**. Escalate awareness, don't dismiss it.
 - Periodically check that `CLAUDE.md` hasn't bloated; if it has, move detail into `memory/` and keep the rules lean.
 
 See [[opus48-planning-regression]], [[opus48-fabricated-verification]], [[plan-before-code]].
