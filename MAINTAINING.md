@@ -44,6 +44,7 @@ claude plugin update conduct@conduct
 ## Gotchas
 
 - **`claude plugin update` is version-gated.** Editing files without bumping the version leaves the installed cache stale; the release script exists so this cannot happen silently.
+- **Block ids cannot be verified from session context.** The Claude Code harness strips HTML comments when it injects a CLAUDE.md, so the `conduct:block` fence and its id never reach the model's loaded context (observed live 2026-06-10). Verify an install by comparing the live file's block against the lockfile ON DISK; for in-context freshness checks, elicit distinctive prose from the rules instead of the fence line.
 - **Hook scripts must stay LF.** `hooks/run-hook.cmd` and `hooks/session-start` are executed by bash, which breaks on CRLF; `.gitattributes` enforces LF for the whole repo.
 - **Keep the dash scrub.** The templates ship free of em/en-dashes by design, and the installed `house-copy-style` rule plus the Phase-5 gate assume that baseline. Run any new prose through the same standard before committing.
 - **`/plugin` is not available in the Claude Desktop Code tab.** Use the `claude plugin ...` CLI; the install state is shared through `~/.claude/`.
