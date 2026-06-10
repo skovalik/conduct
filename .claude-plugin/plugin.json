@@ -1,7 +1,7 @@
 {
   "name": "conduct",
   "description": "Operating rules for Claude. Installs, updates, and uninstalls a personalized, provenance-checked CLAUDE.md and memory ruleset (plan before code, verify your theories, anti-sycophancy, crash-safe session memory).",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": {
     "name": "Stefan Kovalik",
     "email": "stefan@aurochs.agency"
