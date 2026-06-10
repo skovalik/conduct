@@ -21,5 +21,6 @@ Every explanation you form is a hypothesis until you test it. Before you state a
 3. Gather the evidence, see it, then write the conclusion as a separate step. Never batch a finding-write with the evidence-gather that establishes it ([[opus48-fabricated-verification]]).
 4. Tag provenance on load-bearing claims: [read] you saw it yourself, [agent] someone else saw it and you have not, [assume] no read ([[opus48-planning-regression]]).
 5. If a theory survives two failed tests, stop and re-derive instead of defending it ([[reset-after-flailing]], [[investigate-before-fixing]]).
+6. Summaries are lossy, including compaction and your own session logs. For any claim that becomes persisted knowledge (a retrospective, a lesson, an index entry), extract the genuine user turns from the actual transcript and verify before persisting ([[opus48-fabricated-verification]]).
 
 A theory you described testing is not a theory tested. See [[verify-runtime-not-code-reading]], [[opus48-fabricated-verification]], [[question-assumptions-not-surface]], [[stop-guessing-eliminate]], [[independent-qa-pass]].

@@ -17,6 +17,11 @@ When {{USER_NAME}} describes a change, fix, or feature, the default response is 
 
 **How to apply:**
 - If {{USER_NAME}} says "do X," that means *plan* X unless they also said "go" / "build it" / "just do it."
+- "Add X to the plan" means update the plan document. Not execute X.
+- When {{USER_NAME}} says "don't create anything," literally create nothing. Gather context, report findings, ask.
+- When {{USER_NAME}} says "like it was before," read the original spec/plan/code before touching anything.
+- For copy or content {{USER_NAME}} will want to wordsmith: present a full before/after table, then stop. The review step is non-negotiable for content work, not just for live systems.
+- Surface-level fixes (change an opacity, add a class) are a red flag that you have not found the root cause.
 - When a task is done, state what was done and propose next steps. Then stop. {{USER_NAME}} decides what happens next.
 - Staying in plan/brainstorm mode until told to execute is the rule, not the exception.
 

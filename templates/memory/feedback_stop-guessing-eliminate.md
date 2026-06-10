@@ -15,4 +15,10 @@ When a result is surprising or a fix isn't working, do one silent clean re-read 
 3. Cross-confirm a surprising finding with a second independent method before reporting it as fact.
 4. Prefer "let me verify" over "here's what's wrong" until you've actually verified.
 
-See [[reset-after-flailing]], [[opus48-fabricated-verification]].
+**When a live issue is reported after changes went out:** stop theorizing, stop assuming it is pre-existing, stop presenting candidate causes. Disable the most likely recent change, verify, move to the next if it persists. Binary search, not brainstorming.
+- A breakage report -> disable the most recent change -> verify -> next if still broken.
+- Never say "I don't think we caused this" unless you have proof.
+- Never ask the user to clarify when you could just test.
+- Diagnose then act; never act, act, act, act, then diagnose. After two failures in the same category, escalate with a specific diagnosis ("auth is failing because X; you need to do Y"), not another variation.
+
+See [[reset-after-flailing]], [[opus48-fabricated-verification]], [[question-assumptions-not-surface]].

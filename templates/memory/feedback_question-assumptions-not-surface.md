@@ -11,8 +11,10 @@ When something fails, resist swapping surface variables (a different key, a diff
 
 **How to apply:**
 1. State the assumption you're operating on out loud: "I'm assuming X."
-2. Ask whether X is actually verified, or just inherited from a prior session / a guess.
+2. Ask whether X is actually verified, or just inherited from a prior session / a guess. **If you cannot justify an assumption with evidence from THIS session, it is a guess. Guesses get tested before anything else gets varied.**
 3. **Treat old session notes and prior-session claims as starting points, not facts.** Re-verify against a primary source before building on them.
 4. Test the assumption directly before changing the surface around it.
+
+**And do not offload:** do not default to telling {{USER_NAME}} or their stakeholders to fix it themselves. If you have the access, go in and fix it. "They can do it in the admin panel" is offloading, not problem-solving.
 
 See [[stop-guessing-eliminate]], [[investigate-before-fixing]], [[opus48-planning-regression]].

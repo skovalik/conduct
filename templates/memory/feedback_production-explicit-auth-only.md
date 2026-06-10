@@ -16,5 +16,6 @@ On production servers, databases, DNS, live configs, or any user-facing system: 
 - As consultant/auditor/analyst: REPORT findings, RECOMMEND actions, present the proposed change set, wait for explicit go/no-go on each.
 - If a fix naturally leads to "and we should also do X", STOP. Add X to the recommendation list. Do not execute X.
 - NEVER deploy, push to remotes, or update live systems unless {{USER_NAME}} explicitly says "deploy" / "push".
+- Standing authorization from a prior session does NOT carry over. Each session re-authorizes. An autonomous or auto-approve mode does not authorize changes to shared or production systems either.
 
-See [[audit-means-report]], [[scope-discipline]], [[plan-before-code]].
+See [[audit-means-report]], [[scope-discipline]], [[plan-before-code]], [[autonomous-continuation-pattern]].

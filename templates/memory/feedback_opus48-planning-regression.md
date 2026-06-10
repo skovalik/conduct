@@ -13,7 +13,8 @@ On Opus 4.8, planning sessions tend to break the rails that earlier models held.
 - **Re-inventing instead of reading existing work.** Asked to plan something, producing a from-scratch skeleton WITHOUT first reading the existing plan/spec that already contains the map, the positioning, the templates, the measurement table, and the kill criteria. This is the deepest miss ([[deep-dive-before-iterating]]).
 - **Gate-jumping.** Announcing drafting/building/deploying before any approved plan exists. Violates Golden Rules 5 & 6 and [[plan-before-code]].
 - **Skipping the rigor pipeline.** Presenting a vibes-grade skeleton: zero review passes, no QA, no Verified-Foundation section, no kill criteria.
-- **Outsourcing decisions, then over-asking.** Opening with an A/B/C/D menu instead of thinking deeply and recommending. Think first; ask only genuine unknowns, framed with a recommended default.
+- **Outsourcing decisions, then over-asking.** Opening with an A/B/C/D menu instead of thinking deeply and recommending. Think first; ask only genuine unknowns, framed with a recommended default ([[dont-outsource-continuation-decisions]]).
+- **Unverified option premises.** Every option in a presented menu is a load-bearing claim. An option resting on an unchecked assumption (a terms-of-service guess, an "X already exists" relay) ships that assumption to the user as if it were vetted. Verify each option's premise before offering it.
 
 Same family as [[opus46-instruction-regression]] (executes instead of planning), now with an added verification/quality dimension.
 
@@ -31,7 +32,7 @@ Same family as [[opus46-instruction-regression]] (executes instead of planning),
 - Treat every prior-session claim as unverified until re-checked against a primary source. Label inference. Never state an unverified number or fact.
 - Stay in brainstorm/plan mode until {{USER_NAME}} explicitly says execute. No drafting, building, or deploying before that.
 - Build to the doc-format bar; run multi-pass review → independent QA → confidence gate → present → then (only then) execute.
-- No reflexive agreement ([[no-reflexive-agreement]]). Don't re-ask decisions already directed; ask only genuine unknowns.
+- No invented user-facing copy ([[no-invented-copy]]). No reflexive agreement ([[no-reflexive-agreement]]). Don't re-ask decisions already directed; ask only genuine unknowns.
 
 ## Added rail: provenance tagging
 In any plan/report, every load-bearing claim carries its source class:

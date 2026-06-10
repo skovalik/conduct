@@ -13,6 +13,7 @@ Test the actual runtime behavior before shipping a fix. Code reading tells you w
 - Before committing a fix, write a minimal check that proves the rendered/runtime output matches expectations.
 - For DOM/sanitization issues: run the transform on the real input and diff before/after. Ask "is the content even in the DOM?"
 - For anything with executable substrate (scripts, regex pipelines, build steps): run it against a fixture; don't reason about it as prose.
+- For deploy and redirect verification: a web-fetch tool typically reports the status of the FINAL page after silently following redirects, so a 308-to-200 chain reads as "200 OK". Use a no-follow HEAD request (`curl -sI <url>`) to see the true first-response status; use web-fetch only when you want the rendered content regardless of the chain.
 - Don't ship a fix that "should work" from reading. Verify it *does* work.
 
 See [[follow-plans-exactly]], [[independent-qa-pass]].

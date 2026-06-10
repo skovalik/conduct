@@ -2,6 +2,20 @@
 
 All notable changes to conduct are documented here. This project follows semantic versioning.
 
+## 0.1.1
+
+A reconciliation release: the rule set was audited against the live, battle-tested configuration it was generalized from, and the content the generalization had lost was restored. The kit grows from 21 to 35 rule files.
+
+### Added
+- Fourteen new rule files, generalized from proven live rules: `execution-discipline` (complete the ask, no silent scope-reduction, verify agent output against the original ask), `converge-dont-expand-options`, `dont-outsource-continuation-decisions`, `no-invented-copy`, `test-before-instructing`, `extract-before-approximate`, `proposed-vs-shipped-state`, `no-outside-context-in-task-forks`, `claude-execution-hours-vs-human-hours`, `autonomous-continuation-pattern`, `batch-e2e-fixes`, `never-override-explicit-colors`, `critically-review-client-input`, and `no-outside-reviewer-default`. All registered in `MEMORY.md` and the `CLAUDE.md` index (new Execution discipline family).
+- A file-references convention in `CLAUDE.md`: give clickable links when referencing files the user should open.
+- Maintainer tooling: `scripts/release.ps1` (one-command version bump, validate, commit, tag, install refresh) and `MAINTAINING.md`.
+
+### Changed
+- Restored substantive rails the original generalization dropped, across ten rule files: the live-triage protocol in `stop-guessing-eliminate` (binary search plus escalate-with-diagnosis), the scope carve-out and explaining-more tell in `reset-after-flailing`, five lost rails in `independent-qa-pass` (lens-prompt quality bar, quantitative dispersion gate, round-2 dedup, vapor-landing checklist, post-saturation thin-slice), the guess-test rail and no-offloading rule in `question-assumptions-not-surface`, the delegation rail in `follow-plans-exactly`, four clauses in `plan-before-code` (plan-update literalism, "like it was before", content-review tables, surface-fix red flag), boundary articulation in `scope-discipline`, the implied-stop catch-all and never-ask-whether-to-continue in `no-bedtime-commands`, the option-premise rail in `opus48-planning-regression`, and the emotion-management ban in `frustration-is-diagnostic`.
+- Restored five core `CLAUDE.md` clauses: the Anti-Sycophancy Protocol's record-corrections-to-disk step, the go/no-go line in Golden Rule 4, "close sessions" in Golden Rule 5, tracker-close at session end, and the no-confirmation /screenshot trigger phrases.
+- Folded four universal kernels into existing rules: summaries-are-lossy transcript verification (`verify-your-theories`), per-session re-authorization (`production-explicit-auth-only`), redirect-blind web-fetch verification (`verify-runtime-not-code-reading`), and the read-the-canonical-exemplar shape summary (`deep-dive-before-iterating`).
+
 ## 0.1.0
 
 Initial local release.
