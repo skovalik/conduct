@@ -71,6 +71,9 @@ A milestone is: an artifact produced, a decision that affects future work, a dep
 - **Never wait for session end to save important artifacts.** Save early, save often.
 - **If {{USER_NAME}} says "memory protocol" or "save this", that's a direct order to write to disk NOW.**
 
+### The layers
+**Memory is layered.** The auto-loaded index (`MEMORY.md`) carries live state and session-shaping facts; on-demand knowledge bases (a wiki, reference docs) carry compounding knowledge; a searchable store (a recall tool, transcripts) carries everything else. Keep the index lean: a memory entry becomes a one-line pointer once a deeper page holds the detail.
+
 ---
 
 ## Anti-Sycophancy Protocol (ASC)

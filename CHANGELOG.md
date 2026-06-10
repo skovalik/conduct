@@ -2,6 +2,11 @@
 
 All notable changes to conduct are documented here. This project follows semantic versioning.
 
+## 0.1.2
+
+### Added
+- A layered-memory principle in the Session Memory Protocol: the auto-loaded index carries live state, on-demand knowledge bases carry compounding knowledge, and a searchable store carries everything else; the index stays lean by pointing at deeper pages.
+
 ## 0.1.1
 
 A reconciliation release: the rule set was audited against the live, battle-tested configuration it was generalized from, and the content the generalization had lost was restored. The kit grows from 21 to 35 rule files.
