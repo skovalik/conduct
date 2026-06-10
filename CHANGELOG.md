@@ -2,6 +2,11 @@
 
 All notable changes to conduct are documented here. This project follows semantic versioning.
 
+## Unreleased
+
+### Added
+- New rule: contract-sweep-before-done (Golden Rule 8, "Done means swept"), from the 2026-06-10 mission-control execution audit: 22 misses behind a green-looking two-phase build, clustered in cross-cutting spec lines dropped, small deviations decided silently, runtime verification applied only where cheap, and a checkbox pipeline self-scored with its calibration removed. The rule makes the end-of-phase contract sweep part of "done": every spec line checked, every deviation recorded at decision time, every operational path runtime-verified or reported UNVERIFIED, output held to the house bar. Kit 35 to 36 rules; CLAUDE.md template gains rule 8 plus an index row. The live global install was hand-synced with identical text ahead of release, so the next /conduct update merge is a no-op there.
+
 ## 0.1.3
 
 An editorial release: a full human-style copy pass over every shipped file (43 read end to end by a fresh-context editor, findings triaged individually).
