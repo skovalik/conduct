@@ -48,4 +48,4 @@ claude plugin update conduct@conduct
 - **Hook scripts must stay LF.** `hooks/run-hook.cmd` and `hooks/session-start` are executed by bash, which breaks on CRLF; `.gitattributes` enforces LF for the whole repo.
 - **Keep the dash scrub.** The templates ship free of em/en-dashes by design, and the installed `house-copy-style` rule plus the Phase-5 gate assume that baseline. Run any new prose through the same standard before committing.
 - **`/plugin` is not available in the Claude Desktop Code tab.** Use the `claude plugin ...` CLI; the install state is shared through `~/.claude/`.
-- **No git remote (yet).** This repo is local-only; the intended public home is `github.com/skovalik/conduct`. If a remote is added later, push commits and tags after a release (`git push --follow-tags`).
+- **Push after every release.** The public home is `github.com/skovalik/conduct`. After a release, push commits and tags: `git push --follow-tags`.

@@ -2,10 +2,17 @@
 
 All notable changes to conduct are documented here. This project follows semantic versioning.
 
-## Unreleased
+## 0.1.4
+
+A new rule plus the documentation pass for the first public release.
 
 ### Added
 - New rule: contract-sweep-before-done (Golden Rule 8, "Done means swept"), from the 2026-06-10 mission-control execution audit: 22 misses behind a green-looking two-phase build, clustered in cross-cutting spec lines dropped, small deviations decided silently, runtime verification applied only where cheap, and a checkbox pipeline self-scored with its calibration removed. The rule makes the end-of-phase contract sweep part of "done": every spec line checked, every deviation recorded at decision time, every operational path runtime-verified or reported UNVERIFIED, output held to the house bar. Kit 35 to 36 rules; CLAUDE.md template gains rule 8 plus an index row. The live global install was hand-synced with identical text ahead of release, so the next /conduct update merge is a no-op there.
+
+### Changed
+- README and DESIGN now enumerate 8 Golden Rules (the new "done means swept" joins the list).
+- Documentation prepared for public release: the install instructions use the GitHub source (`claude plugin marketplace add skovalik/conduct`), and the local-only and pre-publish notes were removed from the README, DESIGN, and MAINTAINING.
+- MAINTAINING: a release now ends by pushing commits and tags, plus a note that block ids are disk-verify only because the harness strips HTML comments from an injected CLAUDE.md.
 
 ## 0.1.3
 

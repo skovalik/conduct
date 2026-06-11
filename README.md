@@ -14,10 +14,10 @@ See [docs/DESIGN.md](docs/DESIGN.md) for the design rationale and [docs/bootstra
 
 ## Install
 
-conduct is local-only (not published to a public marketplace yet). Install it with the `claude` CLI, which works for both the terminal and the Claude Desktop Code tab (they share `~/.claude`):
+Install conduct with the `claude` CLI, which works for both the terminal and the Claude Desktop Code tab (they share `~/.claude`):
 
 ```
-claude plugin marketplace add "/path/to/conduct"
+claude plugin marketplace add skovalik/conduct
 claude plugin install conduct@conduct
 ```
 
@@ -44,7 +44,7 @@ Other verbs:
 
 ## What is inside
 
-- **7 Golden Rules**: deep-dive first, ask when uncertain, match existing patterns, explicit authorization for production, do not act unasked, plan before code, verify your theories.
+- **8 Golden Rules**: deep-dive first, ask when uncertain, match existing patterns, explicit authorization for production, do not act unasked, plan before code, verify your theories, done means swept.
 - **An Anti-Sycophancy Protocol**: honesty checks so Claude is a working partner, not a yes-machine.
 - **A Session Memory Protocol**: save state continuously so a crash or compaction never costs you your place. Built for an ADHD-pattern workflow; benefits everyone; kept regardless of neurotype.
 - **A `memory/` rule set**: short, cross-linked "how Claude thinks and verifies" files, loaded on demand.
@@ -73,7 +73,7 @@ Running `/conduct` at the start of your work reduces Claude's own drift. It cann
 
 ## Contributing
 
-Issues and improvements welcome at stefan@aurochs.agency. `github.com/skovalik/conduct` is the intended public home (not yet published).
+Issues and improvements welcome at stefan@aurochs.agency, or by opening an issue at `github.com/skovalik/conduct`.
 
 ---
 

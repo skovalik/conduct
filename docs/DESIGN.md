@@ -14,7 +14,7 @@ A reviewer reading only this file, the README, and `templates/` should be able t
 
 ## What it installs
 
-- **7 Golden Rules**: deep-dive first, ask when uncertain, match existing patterns, explicit authorization for production, do not act unasked, plan before code, verify your theories.
+- **8 Golden Rules**: deep-dive first, ask when uncertain, match existing patterns, explicit authorization for production, do not act unasked, plan before code, verify your theories, done means swept.
 - **An Anti-Sycophancy Protocol**: standing honesty checks (attribution discipline, compliment and tough-love audits, specific admissions over reflexive agreement).
 - **A Session Memory Protocol**: save state continuously so a crash or context compaction never costs the user their place. It was built for an ADHD-pattern workflow; that origin sits behind the `{{NEUROTYPE}}` token and the protocol is retained regardless of the answer.
 - **A `memory/` rule set**: a set of short "how Claude thinks and verifies" files, cross-linked by a frontmatter `name:` slug and indexed by `MEMORY.md`, loaded on demand.
@@ -27,7 +27,7 @@ The source was one person's project rules. Each piece was sorted into one of thr
 |---|---|---|
 | Identity, role, focus, neurotype | Tokenized (`{{USER_NAME}}`, `{{ROLE_BACKGROUND}}`, `{{USER_FOCUS}}`, `{{NEUROTYPE}}`) | Personal facts; filled per user, never assumed |
 | OS, shell, workspace root, memory path, task tracker, screenshot path, commit attribution, detected tooling | Tokenized | Environment-specific; detected read-only and confirmed |
-| 7 Golden Rules, Anti-Sycophancy Protocol, Session Memory Protocol | Kept (tokenized where a name appears) | Universal operating behavior |
+| 8 Golden Rules, Anti-Sycophancy Protocol, Session Memory Protocol | Kept (tokenized where a name appears) | Universal operating behavior |
 | The `memory/` thinking-and-verifying rules | Kept | Universal; the lessons generalize across users |
 | Voice model, wiki system, design methodology, client and persona rosters, issue-tracker commands | Dropped | Domain assets specific to the author's practice, not operating behavior |
 
@@ -71,4 +71,4 @@ An opt-in, project-scope hook reminds the user to run `/conduct` when the plugin
 
 ## Provenance
 
-conduct was authored by Stefan Kovalik and generalized from his own Aurochs working setup. The author credit is contact attribution, not product branding; conduct is community-generic and MIT-licensed. It is distributed locally for now. `github.com/skovalik/conduct` is the intended public home and is not yet published.
+conduct was authored by Stefan Kovalik and generalized from his own Aurochs working setup. The author credit is contact attribution, not product branding; conduct is community-generic and MIT-licensed. It is published at `github.com/skovalik/conduct` under the MIT license.
