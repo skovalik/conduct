@@ -24,6 +24,10 @@ conduct-backup-*/
 /test-scope/
 /.test-scope/
 
+# In-flight planning docs (not for the public repo; the conduct-platform plan
+# lives here until its own repo exists).
+/docs/plans/
+
 # OS cruft.
 .DS_Store
 Thumbs.db
